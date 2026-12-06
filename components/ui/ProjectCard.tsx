@@ -14,17 +14,19 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
     <Link
       href={`/projects/${project.slug}`}
+      aria-labelledby={`project-card-${project.slug}`}
       className="group grid gap-4 border-t border-line py-7 transition-colors duration-200 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-end md:gap-8"
     >
-      <span className="block min-h-40 border border-line bg-paper-deep md:min-h-56">
-        <span className="sr-only">Image placeholder</span>
-      </span>
+      <span aria-hidden="true" className="block min-h-40 border border-line bg-paper-deep md:min-h-56" />
       <span className="flex min-w-0 flex-col">
         <span className="font-mono text-xs tracking-[0.04em] text-muted">
           <span aria-hidden="true">{formatIndex(index)} · </span>
           {project.year}
         </span>
-        <span className="mt-2 font-display text-[1.75rem] leading-tight transition-colors duration-200 group-hover:text-accent-soft">
+        <span
+          id={`project-card-${project.slug}`}
+          className="mt-2 font-display text-[1.75rem] leading-tight transition-colors duration-200 group-hover:text-accent-soft"
+        >
           {project.title}
         </span>
         <span className="mt-2 font-sans text-[15px] leading-relaxed text-muted">{project.summary}</span>

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getProject(slug);
 
   if (!project) {
-    return { title: "Project" };
+    notFound();
   }
 
   return {
