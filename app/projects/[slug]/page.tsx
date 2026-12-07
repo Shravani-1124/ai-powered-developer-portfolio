@@ -2,19 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { ProjectDetail } from "@/components/ui/ProjectDetail";
-import { getProject, getProjects } from "@/lib/content/placeholders";
+import { getPortfolio } from "@/lib/content/repository";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return getProjects().map((project) => ({ slug: project.slug }));
+  return getPortfolio()
+    .getProjects()
+    .map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = getPortfolio().getProject(slug);
 
   if (!project) {
     notFound();
@@ -22,13 +24,13 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   return {
     title: project.title,
-    description: `${project.title}. Project detail is a placeholder.`,
+    description: project.shortDescription,
   };
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = getPortfolio().getProject(slug);
 
   if (!project) {
     notFound();

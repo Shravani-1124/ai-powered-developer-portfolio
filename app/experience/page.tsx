@@ -2,18 +2,24 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EntryList } from "@/components/ui/EntryList";
-import { experience } from "@/lib/content/placeholders";
+import { TextLinks } from "@/components/ui/TextLinks";
+import { experienceToTimeline } from "@/lib/content/format";
+import { getPortfolio } from "@/lib/content/repository";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: "Experience page. Roles and organizations are placeholders.",
+  description: "AI Engineer Intern at TuriLabs.",
 };
 
 export default function ExperiencePage() {
   return (
     <Container className="pb-4">
       <PageHeader kicker="Experience" title="Experience" />
-      <EntryList entries={experience} emptyLabel="Experience placeholder." />
+      <EntryList
+        entries={experienceToTimeline(getPortfolio().getExperience())}
+        emptyLabel="Experience will be added here."
+      />
+      <TextLinks items={[{ href: "/leadership", label: "Leadership" }]} />
     </Container>
   );
 }

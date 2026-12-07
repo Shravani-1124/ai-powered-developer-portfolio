@@ -2,19 +2,22 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { DefinitionList } from "@/components/ui/DefinitionList";
-import { contactChannels } from "@/lib/content/placeholders";
-import { site } from "@/lib/site";
+import { contactItems } from "@/lib/content/format";
+import { getPortfolio } from "@/lib/content/repository";
+
+const contact = getPortfolio().getContact();
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact page. Email and profile links are placeholders.",
+  description: "Contact Sai Shravani about internships, collaborations and technical work.",
 };
 
 export default function ContactPage() {
   return (
     <Container className="pb-4">
-      <PageHeader kicker="Contact" title="Contact" lede={site.contactLine} />
-      <DefinitionList items={contactChannels} />
+      <PageHeader kicker="Contact" title={contact.title} lede={contact.line} />
+      <p className="mt-4 max-w-[38rem] font-sans text-[15px] leading-relaxed text-muted">{contact.note}</p>
+      <DefinitionList items={contactItems(contact)} />
     </Container>
   );
 }

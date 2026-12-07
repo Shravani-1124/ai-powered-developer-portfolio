@@ -5,8 +5,10 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { MotionProviders } from "@/components/motion/MotionProviders";
-import { site } from "@/lib/site";
+import { getPortfolio } from "@/lib/content/repository";
 import "./globals.css";
+
+const profile = getPortfolio().getProfile();
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -31,10 +33,10 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: site.name,
-    template: `%s · ${site.name}`,
+    default: profile.name,
+    template: `%s · ${profile.name}`,
   },
-  description: "Personal portfolio. Biography, experience, and project details are placeholders.",
+  description: profile.headline,
 };
 
 export const viewport: Viewport = {
@@ -47,11 +49,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-dvh flex-col bg-paper font-sans text-ink antialiased">
         <MotionProviders>
           <SkipLink />
-          <SiteHeader />
+          <SiteHeader name={profile.name} />
           <main id="main" tabIndex={-1} className="flex-1 scroll-mt-20 outline-none">
             {children}
           </main>
-          <SiteFooter />
+          <SiteFooter name={profile.name} location={profile.institution} />
         </MotionProviders>
       </body>
     </html>

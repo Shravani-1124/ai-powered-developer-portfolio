@@ -2,6 +2,7 @@ export type DefinitionItem = {
   id: string;
   term: string;
   detail: string;
+  href?: string;
 };
 
 type DefinitionListProps = {
@@ -17,7 +18,18 @@ export function DefinitionList({ items }: DefinitionListProps) {
           className="grid gap-1 border-t border-line py-4 last:border-b md:grid-cols-[9rem_minmax(0,1fr)] md:items-baseline md:gap-4"
         >
           <dt className="font-mono text-xs tracking-[0.04em] text-muted">{item.term}</dt>
-          <dd className="font-sans text-base">{item.detail}</dd>
+          <dd className="font-sans text-base">
+            {item.href ? (
+              <a
+                href={item.href}
+                className="text-accent-soft underline decoration-accent underline-offset-4 transition-colors duration-200 hover:text-ink"
+              >
+                {item.detail}
+              </a>
+            ) : (
+              item.detail
+            )}
+          </dd>
         </div>
       ))}
     </dl>

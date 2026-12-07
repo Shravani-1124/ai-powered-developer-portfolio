@@ -6,9 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/cn";
 import { isCurrentPath, primaryNav } from "@/lib/navigation";
-import { site } from "@/lib/site";
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  name: string;
+};
+
+export function SiteHeader({ name }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const open = menuPath === pathname;
@@ -34,7 +37,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 border-b border-line bg-paper">
       <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-3 md:py-4">
         <Link href="/" className="font-display text-[15px] italic transition-colors duration-200 hover:text-accent-soft">
-          {site.name}
+          {name}
         </Link>
         <button
           ref={menuButtonRef}

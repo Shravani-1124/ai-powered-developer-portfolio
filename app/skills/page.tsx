@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SkillGroups } from "@/components/ui/SkillGroups";
-import { skills } from "@/lib/content/placeholders";
+import { getPortfolio } from "@/lib/content/repository";
 
 export const metadata: Metadata = {
   title: "Skills",
-  description: "Skills page. Skill names are placeholders.",
+  description: "Programming, frameworks, tools and creative software.",
 };
 
 export default function SkillsPage() {
   return (
     <Container className="pb-4">
       <PageHeader kicker="Skills" title="Skills" />
-      <SkillGroups groups={skills} />
+      <SkillGroups groups={getPortfolio().getSkills()} />
     </Container>
   );
 }

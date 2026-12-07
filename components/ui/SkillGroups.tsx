@@ -15,8 +15,8 @@ export function SkillGroups({ groups, headingLevel = "h2" }: SkillGroupsProps) {
           <Title className="font-display text-[1.375rem] font-medium leading-tight">{group.label}</Title>
           <ul className="mt-3 list-none p-0">
             {group.items.map((item) => (
-              <li key={item.id} className="font-sans text-[15px] leading-relaxed text-muted">
-                {item.label}
+              <li key={item} className="font-sans text-[15px] leading-relaxed text-muted">
+                {item}
               </li>
             ))}
           </ul>

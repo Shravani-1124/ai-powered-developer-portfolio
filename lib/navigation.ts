@@ -12,8 +12,10 @@ export const primaryNav = [
 ] as const satisfies readonly NavItem[];
 
 export const secondaryNav = [
+  { href: "/leadership", label: "Leadership" },
   { href: "/education", label: "Education" },
   { href: "/skills", label: "Skills" },
+  { href: "/achievements", label: "Achievements" },
 ] as const satisfies readonly NavItem[];
 
 export function isCurrentPath(href: string, pathname: string): boolean {
