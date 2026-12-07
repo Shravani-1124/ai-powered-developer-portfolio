@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ProjectLinks } from "@/components/ui/ProjectLinks";
 import { projectLinks, projectMeta } from "@/lib/content/format";
 import type { ContentImage, Project } from "@/lib/content/types";
 
@@ -134,27 +135,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
       {project.progressNote ? (
         <p className="mt-8 font-mono text-xs tracking-[0.04em] text-muted">Status · {project.progressNote}</p>
       ) : null}
-      {links.length > 0 ? (
-        <ul className="mt-8 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
-          {links.map((link) => (
-            <li key={link.id}>
-              {link.href ? (
-                <a
-                  href={link.href}
-                  className="inline-flex min-h-11 items-center border-b border-accent pb-px font-sans text-base text-accent-soft transition-colors duration-200 hover:text-ink"
-                  rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <span className="inline-flex min-h-11 items-center font-sans text-base text-muted">
-                  {link.label} · link to be added
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <ProjectLinks links={links} className="mt-8" />
     </article>
   );
 }

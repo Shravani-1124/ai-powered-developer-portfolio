@@ -22,10 +22,12 @@ export type Project = {
   challenges?: readonly string[];
   learningsLabel: string;
   learnings: readonly string[];
-  /** `null` shows the label without a URL. Omit the field to hide the link. */
+  /** Public repository. Omit, or set `null`, to hide View Source. */
   githubUrl?: string | null;
-  /** `null` shows the label without a URL. Omit the field to hide the link. */
+  /** Deployed site. Omit, or set `null`, to hide Live Demo. */
   liveUrl?: string | null;
+  /** API reference. Omit, or set `null`, to hide API Docs. */
+  docsUrl?: string | null;
   images: readonly ContentImage[];
   startDate?: string;
   endDate?: string;

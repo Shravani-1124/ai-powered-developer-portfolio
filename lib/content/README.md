@@ -34,7 +34,7 @@ Append one object to `data/projects.ts`.
 Leave these off until you have real copy or a real URL:
 
 - `problem`, `solution`, and `challenges`
-- `githubUrl` and `liveUrl` — omit them to hide the links. Set either to `null` to show “link to be added”. Set a URL string when the link exists.
+- `githubUrl`, `liveUrl`, and `docsUrl` — set a URL string to show View Source, Live Demo, or API Docs. Omit the field, or set it to `null`, to hide that link. Empty links are not shown.
 - `images` — an empty array keeps the current empty frame. To show a picture, add `{ id, alt, src: "/projects/new-project.jpg" }` and put the file in `public/projects/`.
 - `startDate` and `endDate` — written as you want them read, for example `"May 2026"` and `"July 2026"`.
 - `cardMeta` — the small mono line when there is no date range.

@@ -25,18 +25,33 @@ export function projectMeta(project: Project): string {
   return project.cardMeta ?? project.progressNote ?? project.category;
 }
 
-export function projectLinks(project: Project): readonly { id: string; label: string; href: string | null }[] {
-  const links: { id: string; label: string; href: string | null }[] = [];
+export type ProjectLink = {
+  id: string;
+  label: string;
+  href: string;
+};
 
-  if (project.githubUrl !== undefined) {
-    links.push({ id: `${project.id}-github`, label: "GitHub", href: project.githubUrl });
+function presentUrl(href: string | null | undefined): href is string {
+  return typeof href === "string" && href.length > 0;
+}
+
+/** Attributes for addresses that leave this site. Mail links stay in the same tab. */
+export function externalAnchorProps(href: string): { target?: "_blank"; rel?: "noopener noreferrer" } {
+  if (href.startsWith("http://") || href.startsWith("https://")) {
+    return { target: "_blank", rel: "noopener noreferrer" };
   }
 
-  if (project.liveUrl !== undefined) {
-    links.push({ id: `${project.id}-demo`, label: "Live demo", href: project.liveUrl });
-  }
+  return {};
+}
 
-  return links;
+export function projectLinks(project: Project): readonly ProjectLink[] {
+  const candidates = [
+    { id: `${project.id}-github`, label: "View Source", href: project.githubUrl },
+    { id: `${project.id}-demo`, label: "Live Demo", href: project.liveUrl },
+    { id: `${project.id}-docs`, label: "API Docs", href: project.docsUrl },
+  ];
+
+  return candidates.filter((link): link is ProjectLink => presentUrl(link.href));
 }
 
 function datedLabel(period: string, extra?: string): string {

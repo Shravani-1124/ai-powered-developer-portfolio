@@ -28,8 +28,9 @@ export const projects: readonly Project[] = [
     learnings: [
       "Building full-stack applications, designing APIs, integrating external financial data, implementing analytical calculations and presenting data through interactive visualisations.",
     ],
-    githubUrl: null,
-    liveUrl: null,
+    githubUrl: "https://github.com/Shravani-1124/stockLens",
+    liveUrl: "https://stocklens-eight-omega.vercel.app",
+    docsUrl: "https://stocklens-suj1.onrender.com/docs",
     images: [],
     cardMeta: "Full-stack / Fintech",
     category: "Full-stack Development / Fintech",
@@ -64,6 +65,7 @@ export const projects: readonly Project[] = [
     learnings: [
       "Next.js App Router, component-driven architecture, TypeScript, responsive frontend engineering, data-driven content management, LLM integration, and RAG and vector search.",
     ],
+    githubUrl: "https://github.com/Shravani-1124/ai-powered-developer-portfolio",
     images: [],
     cardMeta: "In development",
     progressNote: "In development",
@@ -95,6 +97,8 @@ export const projects: readonly Project[] = [
     learnings: [
       "Full-stack application development, database design, authentication, access control and real-time synchronisation.",
     ],
+    githubUrl: "https://github.com/Shravani-1124/chat-app",
+    liveUrl: "https://chat-app-1e027.web.app",
     images: [],
     startDate: "May 2026",
     endDate: "July 2026",
@@ -126,6 +130,7 @@ export const projects: readonly Project[] = [
     learnings: [
       "Data preprocessing, feature engineering, classification, model validation and financial data analysis.",
     ],
+    githubUrl: "https://github.com/Shravani-1124/equity-classification",
     images: [],
     startDate: "December 2025",
     category: "Winter in Data Science, Web and Coding Club, IIT Bombay",
