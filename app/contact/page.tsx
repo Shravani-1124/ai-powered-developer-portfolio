@@ -5,14 +5,14 @@ import { DefinitionList } from "@/components/ui/DefinitionList";
 import { contactItems } from "@/lib/content/format";
 import { getPortfolio } from "@/lib/content/repository";
 
-const contact = getPortfolio().getContact();
-
 export const metadata: Metadata = {
   title: "Contact",
   description: "Contact Sai Shravani about internships, collaborations and technical work.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const contact = await getPortfolio().getContact();
+
   return (
     <Container className="pb-4">
       <PageHeader kicker="Contact" title={contact.title} lede={contact.line} />

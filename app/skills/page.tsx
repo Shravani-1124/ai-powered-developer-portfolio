@@ -9,11 +9,13 @@ export const metadata: Metadata = {
   description: "Programming, frameworks, tools and creative software.",
 };
 
-export default function SkillsPage() {
+export default async function SkillsPage() {
+  const skills = await getPortfolio().getSkills();
+
   return (
     <Container className="pb-4">
       <PageHeader kicker="Skills" title="Skills" />
-      <SkillGroups groups={getPortfolio().getSkills()} />
+      <SkillGroups groups={skills} />
     </Container>
   );
 }

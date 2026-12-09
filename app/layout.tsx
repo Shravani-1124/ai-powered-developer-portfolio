@@ -8,8 +8,6 @@ import { MotionProviders } from "@/components/motion/MotionProviders";
 import { getPortfolio } from "@/lib/content/repository";
 import "./globals.css";
 
-const profile = getPortfolio().getProfile();
-
 const fraunces = Fraunces({
   subsets: ["latin"],
   display: "swap",
@@ -31,19 +29,25 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: profile.name,
-    template: `%s · ${profile.name}`,
-  },
-  description: profile.headline,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getPortfolio().getProfile();
+
+  return {
+    title: {
+      default: profile.name,
+      template: `%s · ${profile.name}`,
+    },
+    description: profile.headline,
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#111014",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const profile = await getPortfolio().getProfile();
+
   return (
     <html lang="en" className={`${fraunces.variable} ${sourceSans.variable} ${plexMono.variable}`}>
       <body className="flex min-h-dvh flex-col bg-paper font-sans text-ink antialiased">

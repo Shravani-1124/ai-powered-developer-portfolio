@@ -8,15 +8,15 @@ type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return getPortfolio()
-    .getProjects()
-    .map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  const projects = await getPortfolio().getProjects();
+
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getPortfolio().getProject(slug);
+  const project = await getPortfolio().getProject(slug);
 
   if (!project) {
     notFound();
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getPortfolio().getProject(slug);
+  const project = await getPortfolio().getProject(slug);
 
   if (!project) {
     notFound();

@@ -7,14 +7,17 @@ import { TextLinks } from "@/components/ui/TextLinks";
 import { getPortfolio } from "@/lib/content/repository";
 import { secondaryNav } from "@/lib/navigation";
 
-const profile = getPortfolio().getProfile();
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getPortfolio().getProfile();
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `${profile.name}, an Engineering Physics undergraduate at IIT Bombay.`,
-};
+  return {
+    title: "About",
+    description: `${profile.name}, an Engineering Physics undergraduate at IIT Bombay.`,
+  };
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const profile = await getPortfolio().getProfile();
   const portrait = profile.portrait;
 
   return (

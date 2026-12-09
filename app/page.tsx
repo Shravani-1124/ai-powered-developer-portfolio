@@ -10,10 +10,16 @@ import { contactItems, educationToTimeline, experienceToTimeline } from "@/lib/c
 import { getPortfolio } from "@/lib/content/repository";
 import { secondaryNav } from "@/lib/navigation";
 
-export default function HomePage() {
+export default async function HomePage() {
   const portfolio = getPortfolio();
-  const profile = portfolio.getProfile();
-  const contact = portfolio.getContact();
+  const [profile, contact, projects, skills, experience, education] = await Promise.all([
+    portfolio.getProfile(),
+    portfolio.getContact(),
+    portfolio.getFeaturedProjects(),
+    portfolio.getSkills(),
+    portfolio.getExperience(),
+    portfolio.getEducation(),
+  ]);
 
   return (
     <Container className="pb-4">
@@ -40,11 +46,11 @@ export default function HomePage() {
       </Reveal>
       <section aria-label="Selected projects">
         <SectionHeading>Selected work</SectionHeading>
-        <ProjectList projects={portfolio.getFeaturedProjects()} />
+        <ProjectList projects={projects} />
       </section>
       <section aria-label="Technical interests and skills">
         <SectionHeading>Interests and skills</SectionHeading>
-        <SkillGroups groups={portfolio.getSkills()} headingLevel="h3" />
+        <SkillGroups groups={skills} headingLevel="h3" />
         <h3 className="mt-10 font-display text-[1.375rem] font-medium leading-tight">Current interests</h3>
         <ul className="mt-4 max-w-[38rem] list-none p-0">
           {profile.interests.map((interest) => (
@@ -58,7 +64,7 @@ export default function HomePage() {
       <section aria-label="Experience">
         <SectionHeading>Experience</SectionHeading>
         <EntryList
-          entries={experienceToTimeline(portfolio.getExperience())}
+          entries={experienceToTimeline(experience)}
           emptyLabel="Experience will be added here."
           headingLevel="h3"
         />
@@ -66,7 +72,7 @@ export default function HomePage() {
       <section aria-label="Education">
         <SectionHeading>Education</SectionHeading>
         <EntryList
-          entries={educationToTimeline(portfolio.getEducation())}
+          entries={educationToTimeline(education)}
           emptyLabel="Education will be added here."
           headingLevel="h3"
         />

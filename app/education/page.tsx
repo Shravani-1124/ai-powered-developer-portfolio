@@ -10,12 +10,14 @@ export const metadata: Metadata = {
   description: "B.Tech. in Engineering Physics at IIT Bombay.",
 };
 
-export default function EducationPage() {
+export default async function EducationPage() {
+  const education = await getPortfolio().getEducation();
+
   return (
     <Container className="pb-4">
       <PageHeader kicker="Education" title="Education" />
       <EntryList
-        entries={educationToTimeline(getPortfolio().getEducation())}
+        entries={educationToTimeline(education)}
         emptyLabel="Education will be added here."
       />
     </Container>

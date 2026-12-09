@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: "Filmmaking, theatre and cultural work at IIT Bombay.",
 };
 
-export default function AchievementsPage() {
-  const achievements = getPortfolio().getAchievements();
+export default async function AchievementsPage() {
+  const achievements = await getPortfolio().getAchievements();
 
   return (
     <Container className="pb-4">

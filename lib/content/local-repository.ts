@@ -20,34 +20,34 @@ function byDisplayOrder<T extends { displayOrder: number }>(items: readonly T[])
 const publishedProjects = byDisplayOrder(projects.filter((project) => isPublished(project.status)));
 
 export const localRepository: PortfolioRepository = {
-  getProfile() {
+  async getProfile() {
     return profile;
   },
-  getContact() {
+  async getContact() {
     return contact;
   },
-  getFeaturedProjects() {
+  async getFeaturedProjects() {
     return publishedProjects.filter((project) => project.featured);
   },
-  getProjects() {
+  async getProjects() {
     return publishedProjects;
   },
-  getProject(slug: string) {
+  async getProject(slug: string) {
     return publishedProjects.find((project) => project.slug === slug);
   },
-  getExperience() {
+  async getExperience() {
     return byDisplayOrder(experience.filter((entry) => isPublished(entry.status)));
   },
-  getEducation() {
+  async getEducation() {
     return education.filter((entry) => isPublished(entry.status));
   },
-  getSkills() {
+  async getSkills() {
     return skills;
   },
-  getAchievements() {
+  async getAchievements() {
     return achievements.filter((item) => item.status === "published");
   },
-  getLeadership() {
+  async getLeadership() {
     return byDisplayOrder(leadership.filter((entry) => isPublished(entry.status)));
   },
 };

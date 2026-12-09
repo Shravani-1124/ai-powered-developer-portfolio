@@ -11,12 +11,14 @@ export const metadata: Metadata = {
   description: "AI Engineer Intern at TuriLabs.",
 };
 
-export default function ExperiencePage() {
+export default async function ExperiencePage() {
+  const experience = await getPortfolio().getExperience();
+
   return (
     <Container className="pb-4">
       <PageHeader kicker="Experience" title="Experience" />
       <EntryList
-        entries={experienceToTimeline(getPortfolio().getExperience())}
+        entries={experienceToTimeline(experience)}
         emptyLabel="Experience will be added here."
       />
       <TextLinks items={[{ href: "/leadership", label: "Leadership" }]} />

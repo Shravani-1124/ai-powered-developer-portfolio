@@ -1,8 +1,8 @@
 # Portfolio content
 
-Public pages read `getPortfolio()` from `repository.ts`. They do not contain project or biography copy.
+Public pages read `getPortfolio()` from `repository.ts`. They do not contain project or biography copy. Every read method returns a promise, and pages await it.
 
-The current source is the TypeScript files in `data/`. Draft entries stay off the public site. A future Supabase adapter can implement the same `PortfolioRepository` without changing the pages.
+The current source is the TypeScript files in `data/` until both `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are set. Then `getPortfolio()` reads Supabase with the publishable key, and row level security plus the repository hide drafts. The service-role key is only for the seed script. Pages do not change.
 
 ## Add a project
 

@@ -9,7 +9,9 @@ export const metadata: Metadata = {
   description: "Full-stack, machine learning and computational physics projects by Sai Shravani.",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getPortfolio().getProjects();
+
   return (
     <Container className="pb-4">
       <PageHeader
@@ -17,7 +19,7 @@ export default function ProjectsPage() {
         title="Projects"
         lede="Full-stack applications, machine learning and computational physics."
       />
-      <ProjectList projects={getPortfolio().getProjects()} />
+      <ProjectList projects={projects} />
     </Container>
   );
 }

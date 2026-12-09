@@ -10,12 +10,14 @@ export const metadata: Metadata = {
   description: "Institute roles with SilverScreen, IIT Bombay.",
 };
 
-export default function LeadershipPage() {
+export default async function LeadershipPage() {
+  const leadership = await getPortfolio().getLeadership();
+
   return (
     <Container className="pb-4">
       <PageHeader kicker="Leadership" title="Leadership" />
       <EntryList
-        entries={leadershipToTimeline(getPortfolio().getLeadership())}
+        entries={leadershipToTimeline(leadership)}
         emptyLabel="Leadership will be added here."
       />
     </Container>
