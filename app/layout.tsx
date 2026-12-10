@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
 import type { ReactNode } from "react";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SkipLink } from "@/components/layout/SkipLink";
+import { RecoveryHashForwarder } from "@/components/auth/recovery-hash-forwarder";
+import { SiteFrame } from "@/components/layout/SiteFrame";
 import { MotionProviders } from "@/components/motion/MotionProviders";
 import { getPortfolio } from "@/lib/content/repository";
 import "./globals.css";
@@ -52,12 +51,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en" className={`${fraunces.variable} ${sourceSans.variable} ${plexMono.variable}`}>
       <body className="flex min-h-dvh flex-col bg-paper font-sans text-ink antialiased">
         <MotionProviders>
-          <SkipLink />
-          <SiteHeader name={profile.name} />
-          <main id="main" tabIndex={-1} className="flex-1 scroll-mt-20 outline-none">
+          <RecoveryHashForwarder />
+          <SiteFrame name={profile.name} location={profile.institution}>
             {children}
-          </main>
-          <SiteFooter name={profile.name} location={profile.institution} />
+          </SiteFrame>
         </MotionProviders>
       </body>
     </html>

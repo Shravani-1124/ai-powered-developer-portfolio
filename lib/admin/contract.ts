@@ -11,9 +11,9 @@ import type {
 } from "@/lib/content/types";
 
 /**
- * Future private admin writes. This module is type-only.
- * Do not import it from a public page. Implement it behind Supabase auth
- * when the admin dashboard is added.
+ * Future private admin writes. This module is still type-only.
+ * Do not import it from a public page. Authentication lives in lib/supabase/session.ts.
+ * The dashboard can read records. These writes stay unimplemented.
  */
 export type PortfolioAdmin = {
   listProjects(): Promise<readonly Project[]>;
