@@ -5,7 +5,7 @@ import { mapContact, mapProfile, mapProject } from "../lib/content/map";
 import { localRepository } from "../lib/content/local-repository";
 import { getPortfolio } from "../lib/content/repository";
 import { isPublishableKey, portfolioSource } from "../lib/content/source";
-import { createSupabaseRepository, type ContentReader } from "../lib/content/supabase-repository";
+import { createSupabaseReader, createSupabaseRepository, type ContentReader } from "../lib/content/supabase-repository";
 
 const publishableKey = `sb_publishable_${"a".repeat(24)}`;
 const secretKey = `sb_secret_${"b".repeat(24)}`;
@@ -170,6 +170,89 @@ describe("row mapping", () => {
 });
 
 describe("published and draft filtering", () => {
+  it("shows StockLens, chat, equity classification, and the double pendulum when they are published", async () => {
+    const repository = createSupabaseRepository(
+      reader({
+        async projects() {
+          return [
+            projectRow({
+              id: "double-pendulum",
+              slug: "double-pendulum",
+              title: "Double Pendulum Phase Space Visualiser",
+              display_order: 5,
+              images: [
+                {
+                  id: "tft",
+                  alt: "Arduino-powered double pendulum phase-space visualisation running on a TFT display.",
+                  src: "https://example.com/pendulum.png",
+                },
+              ],
+            }),
+            projectRow({
+              id: "equity-classification",
+              slug: "equity-classification",
+              title: "Equity Classification",
+              display_order: 4,
+              images: [
+                {
+                  id: "dataset",
+                  alt: "Distribution of 1,004 company records across investable and non-investable classes.",
+                  src: "https://example.com/equity.png",
+                },
+              ],
+            }),
+            projectRow({
+              id: "real-time-chat",
+              slug: "real-time-chat",
+              title: "Real-Time Chat Application",
+              display_order: 3,
+              images: [{ id: "chat", alt: "Chat conversation", src: "https://example.com/chat.png" }],
+            }),
+            projectRow(),
+            projectRow({ id: "hidden", slug: "hidden", title: "Hidden draft", status: "draft", display_order: 0 }),
+          ];
+        },
+      }),
+    );
+
+    const projects = await repository.getProjects();
+
+    assert.deepEqual(
+      projects.map((project) => project.title),
+      [
+        "StockLens",
+        "Real-Time Chat Application",
+        "Equity Classification",
+        "Double Pendulum Phase Space Visualiser",
+      ],
+    );
+  });
+
+  it("requests only published rows for the public project list", async () => {
+    const filters: string[][] = [];
+    const query = {
+      eq(column: string, value: string | boolean) {
+        filters.push([`${column}=${String(value)}`]);
+        return query;
+      },
+      order() {
+        return Promise.resolve({ data: [], error: null });
+      },
+      maybeSingle() {
+        return Promise.resolve({ data: null, error: null });
+      },
+    };
+    const readerClient = {
+      from() {
+        return { select: () => query };
+      },
+    };
+
+    await createSupabaseReader(readerClient).projects();
+
+    assert.deepEqual(filters, [["status=published"]]);
+  });
+
   it("returns published projects in display order and drops drafts", async () => {
     const repository = createSupabaseRepository(
       reader({

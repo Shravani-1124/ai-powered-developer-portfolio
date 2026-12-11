@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { mergeProjectWrite, parseProjectDraft, type StoredProjectFields } from "../lib/admin/project-draft";
-import { isManagedProjectPath, managedProjectPaths, replaceThumbnail } from "../lib/admin/project-image";
 
 const complete = {
   title: "Stock Lens",
@@ -62,7 +61,7 @@ describe("project draft", () => {
     assert.equal(parsed.ok, true);
     if (!parsed.ok) return;
 
-    const write = mergeProjectWrite(stored, parsed.value, []);
+    const write = mergeProjectWrite(stored, parsed.value);
 
     assert.equal(write.id, "stocklens");
     assert.equal(write.problem, "The existing problem.");
@@ -71,31 +70,7 @@ describe("project draft", () => {
     assert.equal(write.featured, true);
     assert.deepEqual(write.overview, ["First paragraph.", "Second paragraph."]);
     assert.equal(write.slug, "stock-lens");
-  });
-});
-
-describe("project thumbnails", () => {
-  it("replaces only a managed project image and leaves portraits alone", () => {
-    const portrait = "portraits/11111111-1111-4111-8111-111111111111.jpg";
-    const previous = "projects/22222222-2222-4222-8222-222222222222.png";
-    const next = "projects/33333333-3333-4333-8333-333333333333.webp";
-
-    assert.equal(isManagedProjectPath(previous), true);
-    assert.equal(isManagedProjectPath(portrait), false);
-    assert.equal(isManagedProjectPath("../projects/secret.jpg"), false);
-
-    const replaced = replaceThumbnail(
-      [
-        { id: "old", alt: "Old", src: "https://example.com/old.png", storagePath: previous },
-        { id: "second", alt: "Second", src: "https://example.com/second.png", storagePath: portrait },
-      ],
-      { id: "new", alt: "New", src: "https://example.com/new.webp", storagePath: next },
-    );
-
-    assert.equal(replaced.removedPath, previous);
-    assert.equal(replaced.images.length, 2);
-    assert.deepEqual(managedProjectPaths(replaced.images), [next]);
-    assert.deepEqual(managedProjectPaths([{ storagePath: portrait }, { storagePath: "../secret" }]), []);
+    assert.equal("images" in write, false);
   });
 });
 
@@ -103,12 +78,14 @@ describe("project mutations", () => {
   it("uses the admin session and the portfolio cache, and never the service role", () => {
     const actions = readFileSync(new URL("../app/admin/project-actions.ts", import.meta.url), "utf8");
     const store = readFileSync(new URL("../lib/admin/projects.ts", import.meta.url), "utf8");
-    const source = actions + store;
+    const form = readFileSync(new URL("../components/admin/projects/project-form.tsx", import.meta.url), "utf8");
+    const list = readFileSync(new URL("../components/admin/projects/project-list.tsx", import.meta.url), "utf8");
+    const source = actions + store + form + list;
 
     assert.match(store, /getAdminAccess/);
     assert.match(store, /updateTag\("portfolio"\)/);
     assert.match(store, /createSessionClient/);
-    assert.match(store, /storage\.from/);
+    assert.doesNotMatch(source, /storage\.from|thumbnail|project-image/);
     assert.doesNotMatch(source, /SUPABASE_SERVICE_ROLE_KEY|createBrowserClient/);
   });
 });

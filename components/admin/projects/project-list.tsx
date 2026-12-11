@@ -61,9 +61,8 @@ export function ProjectList({ projects }: { projects: AdminProjectSummary[] }) {
         <ul className="mt-10 divide-y divide-line border-y border-line">
           {visible.map((project) => (
             <li key={project.id}>
-              <Link href={`/admin/projects/${project.id}`} className="grid gap-5 py-5 transition-colors duration-200 hover:text-accent-soft sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:items-center">
-                <Thumbnail src={project.thumbnailSrc} alt={project.thumbnailAlt} />
-                <span className="min-w-0">
+              <Link href={`/admin/projects/${project.id}`} className="block py-5 transition-colors duration-200 hover:text-accent-soft">
+                <span className="block min-w-0">
                   <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                     <span className="font-display text-2xl tracking-[-0.02em]">{project.title}</span>
                     <span className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
@@ -87,18 +86,6 @@ export function ProjectList({ projects }: { projects: AdminProjectSummary[] }) {
         </ul>
       )}
     </div>
-  );
-}
-
-function Thumbnail({ src, alt }: { src: string | null; alt: string }) {
-  return (
-    <span className="relative block h-24 overflow-hidden border border-line bg-paper-deep">
-      {src ? (
-        // Admin thumbnails may be a public storage URL or a local path already stored on the project.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} className="h-full w-full object-cover" />
-      ) : null}
-    </span>
   );
 }
 

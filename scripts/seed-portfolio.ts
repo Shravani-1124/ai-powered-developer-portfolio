@@ -145,7 +145,6 @@ function seedRows(): SeedTable[] {
         github_url: optionalText(project.githubUrl),
         live_url: optionalText(project.liveUrl),
         docs_url: optionalText(project.docsUrl),
-        images: project.images.map(imageJson),
         start_date: optionalText(project.startDate),
         end_date: optionalText(project.endDate),
         card_meta: optionalText(project.cardMeta),

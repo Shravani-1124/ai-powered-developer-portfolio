@@ -2,7 +2,6 @@
 
 import { redirect } from "next/navigation";
 import { parseProjectDraft } from "@/lib/admin/project-draft";
-import { validatePortraitBytes, type PortraitFile } from "@/lib/admin/portrait";
 import { deleteAdminProject, saveAdminProject } from "@/lib/admin/projects";
 
 export type ProjectSaveState = {
@@ -13,23 +12,6 @@ export type ProjectSaveState = {
 function field(formData: FormData, name: string): string {
   const value = formData.get(name);
   return typeof value === "string" ? value : "";
-}
-
-async function readThumbnail(formData: FormData): Promise<{ file: PortraitFile; bytes: Uint8Array } | { error: string } | null> {
-  const file = formData.get("thumbnail");
-
-  if (!(file instanceof File) || file.size === 0) {
-    return null;
-  }
-
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const checked = validatePortraitBytes(bytes);
-
-  if (!checked.ok) {
-    return { error: checked.error };
-  }
-
-  return { file: checked.file, bytes };
 }
 
 export async function saveProject(_state: ProjectSaveState, formData: FormData): Promise<ProjectSaveState> {
@@ -53,13 +35,7 @@ export async function saveProject(_state: ProjectSaveState, formData: FormData):
   }
 
   const existingId = field(formData, "id") || null;
-  const upload = await readThumbnail(formData);
-
-  if (upload && "error" in upload) {
-    return { error: upload.error, message: "" };
-  }
-
-  const saved = await saveAdminProject(parsed.value, existingId, upload);
+  const saved = await saveAdminProject(parsed.value, existingId);
 
   if (!saved.ok) {
     return { error: saved.error, message: "" };
@@ -80,5 +56,5 @@ export async function removeProject(formData: FormData): Promise<void> {
     redirect(`/admin/projects/${id}?error=delete`);
   }
 
-  redirect(removed.imageWarning ? "/admin/projects?notice=image" : "/admin/projects");
+  redirect("/admin/projects");
 }

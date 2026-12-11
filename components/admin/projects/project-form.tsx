@@ -23,8 +23,6 @@ export type ProjectFormValues = {
   docsUrl: string;
   displayOrder: string;
   status: ProjectStatus;
-  thumbnailSrc: string | null;
-  thumbnailAlt: string;
 };
 
 export function ProjectForm({
@@ -134,27 +132,17 @@ function ProjectFields({
           <Field label="API documentation URL" name="docsUrl" type="url" value={draft.docsUrl} onChange={set("docsUrl")} />
         </div>
       </Section>
-      <Section title="Thumbnail and publishing">
-        <div className="grid gap-8 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-start">
-          <ThumbnailPreview src={draft.thumbnailSrc} alt={draft.thumbnailAlt || draft.title} />
-          <div className="grid gap-6">
-            <label className="block">
-              <span className="font-sans text-sm text-muted">Project thumbnail</span>
-              <input name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp" className="mt-2 block w-full font-sans text-sm text-muted file:mr-4 file:border file:border-line file:bg-transparent file:px-3 file:py-2 file:font-sans file:text-sm file:text-ink" />
-              <span className="mt-2 block font-sans text-sm leading-relaxed text-muted">JPEG, PNG, or WebP, up to 5 MB. Leave this empty to keep the current image.</span>
-            </label>
-            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-              <Field label="Display order" name="displayOrder" value={draft.displayOrder} onChange={set("displayOrder")} />
-              <label className="block min-w-0">
-                <span className="font-sans text-sm text-muted">Status</span>
-                <select name="status" value={draft.status} onChange={set("status")} className={fieldClass}>
-                  <option value="draft">Draft</option>
-                  <option value="published">Published</option>
-                </select>
-                <span className="mt-2 block font-sans text-sm leading-relaxed text-muted">Drafts stay off the public site.</span>
-              </label>
-            </div>
-          </div>
+      <Section title="Publishing">
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <Field label="Display order" name="displayOrder" value={draft.displayOrder} onChange={set("displayOrder")} />
+          <label className="block min-w-0">
+            <span className="font-sans text-sm text-muted">Status</span>
+            <select name="status" value={draft.status} onChange={set("status")} className={fieldClass}>
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+            <span className="mt-2 block font-sans text-sm leading-relaxed text-muted">Drafts stay off the public site.</span>
+          </label>
         </div>
         {preserveCaseStudy ? (
           <p className="mt-8 max-w-2xl font-sans text-sm leading-relaxed text-muted">
@@ -183,19 +171,6 @@ function ProjectFields({
         </div>
       </div>
     </form>
-  );
-}
-
-function ThumbnailPreview({ src, alt }: { src: string | null; alt: string }) {
-  return (
-    <div className="h-36 overflow-hidden border border-line bg-paper-deep">
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} className="h-full w-full object-cover" />
-      ) : (
-        <p className="flex h-full items-center px-4 font-sans text-sm text-muted">No thumbnail</p>
-      )}
-    </div>
   );
 }
 

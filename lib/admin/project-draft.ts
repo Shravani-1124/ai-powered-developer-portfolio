@@ -57,7 +57,6 @@ export type ProjectWrite = StoredProjectFields & {
   github_url: string | null;
   live_url: string | null;
   docs_url: string | null;
-  images: unknown[];
   category: string;
   status: ProjectStatus;
   display_order: number;
@@ -120,8 +119,8 @@ export function parseProjectDraft(input: ProjectDraftInput): { ok: true; value: 
   };
 }
 
-/** Keeps case-study fields that this form does not edit. */
-export function mergeProjectWrite(existing: StoredProjectFields | null, draft: ProjectDraft, images: unknown[]): ProjectWrite {
+/** Keeps case-study fields that this form does not edit. Stored images stay untouched. */
+export function mergeProjectWrite(existing: StoredProjectFields | null, draft: ProjectDraft): ProjectWrite {
   return {
     id: existing?.id ?? draft.slug,
     slug: draft.slug,
@@ -140,7 +139,6 @@ export function mergeProjectWrite(existing: StoredProjectFields | null, draft: P
     github_url: draft.githubUrl,
     live_url: draft.liveUrl,
     docs_url: draft.docsUrl,
-    images,
     start_date: existing?.start_date ?? null,
     end_date: existing?.end_date ?? null,
     card_meta: existing?.card_meta ?? null,

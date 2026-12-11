@@ -1,9 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ProjectLinks } from "@/components/ui/ProjectLinks";
 import { projectLinks, projectMeta } from "@/lib/content/format";
-import type { ContentImage, Project } from "@/lib/content/types";
+import type { Project } from "@/lib/content/types";
 
 type ProjectDetailProps = {
   project: Project;
@@ -25,36 +24,8 @@ function SectionTitle({ children }: { children: string }) {
   return <h2 className="mt-12 font-mono text-xs font-normal tracking-[0.08em] text-muted lowercase">{children}</h2>;
 }
 
-function ProjectFigure({ image }: { image?: ContentImage }) {
-  if (image?.src) {
-    return (
-      <figure className="mt-10">
-        <div className="relative min-h-48 border border-line bg-paper-deep md:min-h-72">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            className="object-cover"
-            sizes="(min-width: 1080px) 936px, 100vw"
-          />
-        </div>
-      </figure>
-    );
-  }
-
-  return (
-    <figure className="mt-10">
-      <div aria-hidden="true" className="min-h-48 border border-line bg-paper-deep md:min-h-72" />
-      <figcaption className="mt-2 font-mono text-xs tracking-[0.04em] text-muted">
-        {image?.alt ?? "Image to be added"}
-      </figcaption>
-    </figure>
-  );
-}
-
 export function ProjectDetail({ project }: ProjectDetailProps) {
   const links = projectLinks(project);
-  const figures = project.images.length > 0 ? project.images : [undefined];
 
   return (
     <article>
@@ -73,11 +44,8 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         lede={project.subtitle}
         className="pt-6 md:pt-8"
       />
-      {figures.map((image, index) => (
-        <ProjectFigure key={image?.id ?? `placeholder-${index}`} image={image} />
-      ))}
       {project.stack.length > 0 ? (
-        <ul className="mt-6 flex list-none flex-wrap gap-2 p-0" aria-label="Technology stack">
+        <ul className="mt-8 flex list-none flex-wrap gap-2 p-0" aria-label="Technology stack">
           {project.stack.map((item) => (
             <li key={item} className="border border-line px-2 py-1 font-mono text-[11px] tracking-[0.04em] text-muted">
               {item}

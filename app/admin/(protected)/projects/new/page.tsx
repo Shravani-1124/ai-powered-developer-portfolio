@@ -26,8 +26,6 @@ export default async function NewProjectPage() {
     docsUrl: "",
     displayOrder: String(order),
     status: "draft",
-    thumbnailSrc: null,
-    thumbnailAlt: "",
   };
 
   return (

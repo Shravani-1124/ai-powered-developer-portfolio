@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminProjectsPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
-  const [projects, query] = await Promise.all([listAdminProjects(), searchParams]);
+export default async function AdminProjectsPage() {
+  const projects = await listAdminProjects();
 
   return (
     <div className="pb-8">
@@ -21,11 +21,6 @@ export default async function AdminProjectsPage({ searchParams }: { searchParams
           Drafts stay in this list. Published projects appear on the public Projects page.
         </p>
       </header>
-      {query.notice === "image" ? (
-        <p role="status" className="mb-8 font-sans text-sm leading-relaxed text-ink">
-          The project was deleted. Its thumbnail could not be removed from storage.
-        </p>
-      ) : null}
       <ProjectList projects={projects} />
     </div>
   );

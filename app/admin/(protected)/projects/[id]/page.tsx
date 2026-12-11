@@ -45,8 +45,6 @@ export default async function EditProjectPage({
     docsUrl: project.docsUrl,
     displayOrder: project.displayOrder,
     status: project.status,
-    thumbnailSrc: project.thumbnailSrc,
-    thumbnailAlt: project.thumbnailAlt,
   };
 
   return (
