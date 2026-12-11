@@ -24,25 +24,6 @@ Built with Next.js, FastAPI, Google Gemini, and Supabase pgvector, the applicati
 - **Admin Dashboard:** Authenticated content management with Supabase Auth.
 - **Production Deployment:** Frontend hosted on Vercel and backend on Render.
 
-## Screenshots
-
-The images are not in the repository yet. Save each capture at the path shown, then commit that file. GitHub will display it in the frame below. Use the public site only. Do not include admin pages, API keys, or database details.
-
-**Homepage** — profile, selected work, and the assistant card. Save as `docs/screenshots/homepage.png`.
-
-![Homepage of the portfolio](docs/screenshots/homepage.png)
-
-**Projects** — the text-only project index. Save as `docs/screenshots/projects.png`.
-
-![Projects page](docs/screenshots/projects.png)
-
-**Assistant** — a streamed reply on the homepage. Save as `docs/screenshots/assistant.png`.
-
-![Portfolio assistant reply](docs/screenshots/assistant.png)
-
-**Case study** — one published project page. Save as `docs/screenshots/case-study.png`.
-
-![Project case study](docs/screenshots/case-study.png)
 
 ## Features
 
