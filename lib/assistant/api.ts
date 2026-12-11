@@ -1,3 +1,5 @@
+import type { ConversationTurn } from "./history";
+
 export const WELCOME_TEXT =
   "Ask about the work, the studies, or the tools. Answers use the portfolio notes this assistant has, and it says when those notes are not enough.";
 
@@ -75,16 +77,24 @@ export function parseChatResponse(value: unknown): ChatApiResponse | null {
 }
 
 export async function postChatMessage(
-  input: { message: string; conversationId: string },
+  input: { message: string; conversationId: string; history?: readonly ConversationTurn[] },
   fetchImpl: typeof fetch = fetch,
 ): Promise<ChatApiResponse> {
   let response: Response;
+  const body: { message: string; conversation_id: string; history?: readonly ConversationTurn[] } = {
+    message: input.message,
+    conversation_id: input.conversationId,
+  };
+
+  if (input.history && input.history.length > 0) {
+    body.history = input.history;
+  }
 
   try {
     response = await fetchImpl(`${assistantApiUrl()}/api/chat`, {
       method: "POST",
       headers: { Accept: "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify({ message: input.message, conversation_id: input.conversationId }),
+      body: JSON.stringify(body),
     });
   } catch {
     throw new Error(UNAVAILABLE_TEXT);

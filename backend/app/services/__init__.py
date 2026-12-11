@@ -1,1 +1,1 @@
-"""Application services. The language model lives in llm.py. Retrieval comes later."""
+"""Application services. Published portfolio documents are loaded in knowledge.py."""

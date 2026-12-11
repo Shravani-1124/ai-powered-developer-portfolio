@@ -1,12 +1,4 @@
-/** Public portfolio pages only. Admin, sign-in, and password recovery stay without the chat. */
+/** The assistant lives on the homepage only. Admin, sign-in, and other routes stay without it. */
 export function showsPortfolioChat(pathname: string): boolean {
-  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
-    return false;
-  }
-
-  if (pathname === "/auth" || pathname.startsWith("/auth/")) {
-    return false;
-  }
-
-  return true;
+  return pathname === "/";
 }

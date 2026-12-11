@@ -21,7 +21,7 @@ export default async function ExperiencePage() {
         entries={experienceToTimeline(experience)}
         emptyLabel="Experience will be added here."
       />
-      <TextLinks items={[{ href: "/leadership", label: "Leadership" }]} />
+      <TextLinks items={[{ href: "/#leadership", label: "Leadership" }]} />
     </Container>
   );
 }

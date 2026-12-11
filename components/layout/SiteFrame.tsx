@@ -2,11 +2,9 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { PortfolioChat } from "@/components/assistant/portfolio-chat";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { showsPortfolioChat } from "@/lib/assistant/visibility";
 import { isAdminDashboardPath } from "@/lib/admin/sections";
 
 type SiteFrameProps = {
@@ -26,11 +24,10 @@ export function SiteFrame({ name, location, children }: SiteFrameProps) {
     <>
       <SkipLink />
       <SiteHeader name={name} />
-      <main id="main" tabIndex={-1} className="flex-1 scroll-mt-20 outline-none">
+      <main id="main" tabIndex={-1} className="min-w-0 flex-1 scroll-mt-20 overflow-x-hidden outline-none">
         {children}
       </main>
       <SiteFooter name={name} location={location} />
-      {showsPortfolioChat(pathname) ? <PortfolioChat /> : null}
     </>
   );
 }

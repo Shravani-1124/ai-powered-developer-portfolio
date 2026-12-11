@@ -32,4 +32,22 @@ export const leadership: readonly LeadershipEntry[] = [
     status: "published",
     displayOrder: 2,
   },
+  {
+    id: "aavhan-coordinator",
+    organisation: "Aavhan, Institute Sports Council, IIT Bombay",
+    role: "Coordinator",
+    startDate: "January 2025",
+    endDate: "May 2025",
+    contributions: [
+      "Coordinated operations for a 3-day sports festival with 5,000+ attendees.",
+      "Maintained the participant database.",
+      "Outreach to colleges across India.",
+      "Coordinated visiting institutions.",
+      "Registration and onboarding.",
+      "Hosted visiting teams.",
+      "Logistics, scheduling, venue management and crowd operations.",
+    ],
+    status: "published",
+    displayOrder: 3,
+  },
 ];

@@ -1,8 +1,9 @@
 /**
- * Copies lib/content/data into the Supabase tables from Step 1.
+ * Copies lib/content/data into the Supabase tables.
  *
- * The website still reads the TypeScript files. This script does not change that.
- * It does not seed admin_users. Authentication is a later step.
+ * Public pages read the published rows through the cached portfolio repository.
+ * After a successful write, this script expires that cache on the local site.
+ * It does not seed admin_users.
  *
  * Setup:
  *   cp .env.example .env.local
@@ -25,6 +26,7 @@ import { leadership } from "../lib/content/data/leadership";
 import { profile } from "../lib/content/data/profile";
 import { projects } from "../lib/content/data/projects";
 import { skills } from "../lib/content/data/skills";
+import { refreshPublishedPortfolioCache } from "../lib/content/revalidate-portfolio";
 import type { ContentImage } from "../lib/content/types";
 
 const SINGLETON_ID = "site";
@@ -319,6 +321,13 @@ async function main() {
   });
 
   await upsertAll(client, tables);
+
+  const refreshed = await refreshPublishedPortfolioCache(key);
+  console.log(
+    refreshed
+      ? "Refreshed the published portfolio cache."
+      : "Published rows were saved. The running site cache was not refreshed.",
+  );
 }
 
 const entry = process.argv[1] ?? "";

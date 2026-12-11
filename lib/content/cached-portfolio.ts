@@ -6,7 +6,8 @@ import { createPublicSupabaseClient } from "@/lib/supabase/server";
 /**
  * Published portfolio reads for the public site.
  * The cache stores the mapped result of a successful query. A thrown read is
- * not retained, so the next request tries the database again.
+ * not retained, so the next request tries the database again. The portfolio
+ * tag is expired by admin saves and by the seed script.
  */
 function publishedPortfolio() {
   return createSupabaseRepositoryFromClient(

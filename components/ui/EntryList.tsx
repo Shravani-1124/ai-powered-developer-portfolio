@@ -17,7 +17,7 @@ export function EntryList({ entries, emptyLabel, headingLevel = "h2" }: EntryLis
     <ol className="mt-8 list-none p-0">
       {entries.map((entry) => (
         <li key={entry.id} className="border-t border-line py-6 last:border-b">
-          <p className="font-mono text-xs tracking-[0.04em] text-muted">{entry.dates}</p>
+          {entry.dates ? <p className="font-mono text-xs tracking-[0.04em] text-muted">{entry.dates}</p> : null}
           <Title className="mt-2 font-display text-[1.625rem] font-medium leading-tight">{entry.title}</Title>
           <p className="mt-2 font-sans text-sm">{entry.organization}</p>
           {entry.detail ? (

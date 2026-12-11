@@ -17,6 +17,7 @@
 html {
   background: var(--color-paper);
   color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 ::selection {

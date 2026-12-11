@@ -25,6 +25,9 @@ function portfolioImages(): NextConfig["images"] {
 }
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/about", destination: "/", permanent: false }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   agentRules: false,

@@ -8,9 +8,27 @@ class HealthResponse(BaseModel):
     service: str
 
 
+HISTORY_MESSAGE_LIMIT = 8
+HISTORY_CONTENT_LIMIT = 2000
+
+
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+    @field_validator("content")
+    @classmethod
+    def content_is_bounded(cls, value: str) -> str:
+        trimmed = value.strip()
+        if not trimmed:
+            raise ValueError("Add a message.")
+        return trimmed[:HISTORY_CONTENT_LIMIT]
+
+
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     conversation_id: str | None = Field(default=None, max_length=80)
+    history: list[ChatTurn] = Field(default_factory=list)
 
     @field_validator("message")
     @classmethod
@@ -27,6 +45,11 @@ class ChatRequest(BaseModel):
             return None
         trimmed = value.strip()
         return trimmed or None
+
+    @field_validator("history")
+    @classmethod
+    def history_keeps_recent_turns(cls, value: list[ChatTurn]) -> list[ChatTurn]:
+        return value[-HISTORY_MESSAGE_LIMIT:]
 
 
 class ChatResponse(BaseModel):
